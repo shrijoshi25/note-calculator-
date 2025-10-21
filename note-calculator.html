@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Note Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .calculator-container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 500px;
+            width: 100%;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+        .note-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            transition: transform 0.2s;
+        }
+
+        .note-row:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .note-label {
+            font-size: 18px;
+            font-weight: 600;
+            color: #667eea;
+            min-width: 100px;
+        }
+
+        .note-input {
+            width: 100px;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            text-align: center;
+            transition: border-color 0.3s;
+        }
+
+        .note-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .note-amount {
+            font-size: 16px;
+            color: #666;
+            min-width: 120px;
+            text-align: right;
+            font-weight: 500;
+        }
+
+        .total-section {
+            margin-top: 30px;
+            padding: 25px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .total-label {
+            font-size: 20px;
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .total-amount {
+            font-size: 36px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .reset-btn {
+            width: 100%;
+            margin-top: 20px;
+            padding: 15px;
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .reset-btn:hover {
+            background: #ee5a52;
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator-container">
+        <h1>🏦 Kalyan Sagar Bank</h1>
+        <p style="text-align: center; color: #667eea; font-size: 18px; font-weight: 600; margin-bottom: 10px;">Note Calculator</p>
+        <p style="text-align: center; color: #888; font-size: 14px; margin-bottom: 25px;">Cashier: Kiran Kulkarni</p>
+        
+        <div class="note-row">
+            <span class="note-label">₹500 ×</span>
+            <input type="number" class="note-input" id="note500" value="0" min="0">
+            <span class="note-amount" id="amount500">= ₹0</span>
+        </div>
+
+        <div class="note-row">
+            <span class="note-label">₹100 ×</span>
+            <input type="number" class="note-input" id="note100" value="0" min="0">
+            <span class="note-amount" id="amount100">= ₹0</span>
+        </div>
+
+        <div class="note-row">
+            <span class="note-label">₹50 ×</span>
+            <input type="number" class="note-input" id="note50" value="0" min="0">
+            <span class="note-amount" id="amount50">= ₹0</span>
+        </div>
+
+        <div class="note-row">
+            <span class="note-label">₹20 ×</span>
+            <input type="number" class="note-input" id="note20" value="0" min="0">
+            <span class="note-amount" id="amount20">= ₹0</span>
+        </div>
+
+        <div class="note-row">
+            <span class="note-label">₹10 ×</span>
+            <input type="number" class="note-input" id="note10" value="0" min="0">
+            <span class="note-amount" id="amount10">= ₹0</span>
+        </div>
+
+        <div class="total-section">
+            <div class="total-label">Total Amount</div>
+            <div class="total-amount" id="totalAmount">₹0</div>
+        </div>
+
+        <button class="reset-btn" onclick="resetCalculator()">Reset All</button>
+    </div>
+
+    <script>
+        const denominations = [500, 100, 50, 20, 10];
+
+        function calculateTotal() {
+            let total = 0;
+
+            denominations.forEach(denom => {
+                const count = parseInt(document.getElementById(`note${denom}`).value) || 0;
+                const amount = count * denom;
+                document.getElementById(`amount${denom}`).textContent = `= ₹${amount.toLocaleString('en-IN')}`;
+                total += amount;
+            });
+
+            document.getElementById('totalAmount').textContent = `₹${total.toLocaleString('en-IN')}`;
+        }
+
+        function resetCalculator() {
+            denominations.forEach(denom => {
+                document.getElementById(`note${denom}`).value = 0;
+            });
+            calculateTotal();
+        }
+
+        denominations.forEach(denom => {
+            document.getElementById(`note${denom}`).addEventListener('input', calculateTotal);
+        });
+
+        calculateTotal();
+    </script>
+</body>
+</html>
